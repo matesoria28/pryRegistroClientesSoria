@@ -17,37 +17,25 @@ namespace pryRegistroClientesSoria
         {
             InitializeComponent();
         }
-        //declaracion de un Registro
-        private struct RegCli
-        {
-            public Int32 CampoCodigo;
-            public String CampoUsuario;
-            public decimal CampoDeuda;
-            public decimal CampoLimite;
-        }
-        //Declaracion de un vector
-        private RegCli[] vecClientes = new RegCli[10];
-
-        //Declaracion de un indice
-        private Int32 IND = 0;
+       
 
         private void btnCargar_Click(object sender, EventArgs e)
         {
-            if (IND < vecClientes.Length)
+            if (vector.IND < vector.vecClientes.Length)
             {
                 Int32 i = 0;
-                while (vecClientes[i].CampoCodigo != Convert.ToInt32(mskCodigo.Text) && i < IND)
+                while (vector.vecClientes[i].CampoCodigo != Convert.ToInt32(mskCodigo.Text) && i < vector.IND)
                 {
                     i++;
                 }
-                if (i == IND)
+                if (i == vector.IND)
 
                 {
-                    vecClientes[IND].CampoCodigo = Convert.ToInt32(mskCodigo.Text);
-                    vecClientes[IND].CampoUsuario = mskUsuario.Text;
-                    vecClientes[IND].CampoDeuda = Convert.ToDecimal(mskDeuda.Text);
-                    vecClientes[IND].CampoLimite = Convert.ToDecimal(mskLimite.Text);
-                    IND++;
+                    vector.vecClientes[vector.IND].CampoCodigo = Convert.ToInt32(mskCodigo.Text);
+                    vector.vecClientes[vector.IND].CampoUsuario = mskUsuario.Text;
+                    vector.vecClientes[vector.IND].CampoDeuda = Convert.ToDecimal(mskDeuda.Text);
+                    vector.vecClientes[vector.IND].CampoLimite = Convert.ToDecimal(mskLimite.Text);
+                    vector.IND++;
                     MessageBox.Show("Los datos se cargaron correctamente", "Datos Cargados",
                         MessageBoxButtons.OK);
                     Limpiar();
@@ -75,14 +63,14 @@ namespace pryRegistroClientesSoria
         {
             Decimal total = 0;
             dgvRegistro.Rows.Clear();
-            for (Int32 i = 0; i < IND; i++)
+            for (Int32 i = 0; i < vector.IND; i++)
             {
-                dgvRegistro.Rows.Add(vecClientes[i].CampoCodigo,
-                    vecClientes[i].CampoUsuario,
-                    vecClientes[i].CampoDeuda,
-                    vecClientes[i].CampoLimite);
+                dgvRegistro.Rows.Add(vector.vecClientes[i].CampoCodigo,
+                    vector.vecClientes[i].CampoUsuario,
+                    vector.vecClientes[i].CampoDeuda,
+                   vector.vecClientes[i].CampoLimite);
 
-                total = total + vecClientes[i].CampoDeuda;
+                total = total + vector.vecClientes[i].CampoDeuda;
             }
         }
     
@@ -185,6 +173,11 @@ namespace pryRegistroClientesSoria
         private void mskLimite_KeyPress(object sender, KeyPressEventArgs e)
         {
             Validar();
+        }
+
+        private void frmRegistroCLientes_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -29,6 +29,11 @@
         private void InitializeComponent()
         {
             this.gbCargaDatos = new System.Windows.Forms.GroupBox();
+            this.mskLimite = new System.Windows.Forms.MaskedTextBox();
+            this.mskDeuda = new System.Windows.Forms.MaskedTextBox();
+            this.mskUsuario = new System.Windows.Forms.MaskedTextBox();
+            this.mskCodigo = new System.Windows.Forms.MaskedTextBox();
+            this.btnListar = new System.Windows.Forms.Button();
             this.btnCargar = new System.Windows.Forms.Button();
             this.lblLimiteCredito = new System.Windows.Forms.Label();
             this.lblNombre = new System.Windows.Forms.Label();
@@ -40,11 +45,6 @@
             this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.btnListar = new System.Windows.Forms.Button();
-            this.mskCodigo = new System.Windows.Forms.MaskedTextBox();
-            this.mskUsuario = new System.Windows.Forms.MaskedTextBox();
-            this.mskDeuda = new System.Windows.Forms.MaskedTextBox();
-            this.mskLimite = new System.Windows.Forms.MaskedTextBox();
             this.gbCargaDatos.SuspendLayout();
             this.gbConsultaDatos.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRegistro)).BeginInit();
@@ -68,6 +68,54 @@
             this.gbCargaDatos.TabIndex = 0;
             this.gbCargaDatos.TabStop = false;
             this.gbCargaDatos.Text = "Carga de Datos";
+            // 
+            // mskLimite
+            // 
+            this.mskLimite.Location = new System.Drawing.Point(284, 74);
+            this.mskLimite.Mask = "99999";
+            this.mskLimite.Name = "mskLimite";
+            this.mskLimite.Size = new System.Drawing.Size(128, 20);
+            this.mskLimite.TabIndex = 12;
+            this.mskLimite.ValidatingType = typeof(int);
+            this.mskLimite.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.mskLimite_KeyPress);
+            // 
+            // mskDeuda
+            // 
+            this.mskDeuda.Location = new System.Drawing.Point(64, 74);
+            this.mskDeuda.Mask = "99999";
+            this.mskDeuda.Name = "mskDeuda";
+            this.mskDeuda.Size = new System.Drawing.Size(100, 20);
+            this.mskDeuda.TabIndex = 11;
+            this.mskDeuda.ValidatingType = typeof(int);
+            this.mskDeuda.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.mskDeuda_KeyPress);
+            // 
+            // mskUsuario
+            // 
+            this.mskUsuario.Location = new System.Drawing.Point(282, 17);
+            this.mskUsuario.Name = "mskUsuario";
+            this.mskUsuario.Size = new System.Drawing.Size(130, 20);
+            this.mskUsuario.TabIndex = 10;
+            this.mskUsuario.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.mskUsuario_KeyPress);
+            // 
+            // mskCodigo
+            // 
+            this.mskCodigo.Location = new System.Drawing.Point(65, 21);
+            this.mskCodigo.Mask = "99999";
+            this.mskCodigo.Name = "mskCodigo";
+            this.mskCodigo.Size = new System.Drawing.Size(100, 20);
+            this.mskCodigo.TabIndex = 9;
+            this.mskCodigo.ValidatingType = typeof(int);
+            this.mskCodigo.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.mskCodigo_KeyPress);
+            // 
+            // btnListar
+            // 
+            this.btnListar.Location = new System.Drawing.Point(256, 126);
+            this.btnListar.Name = "btnListar";
+            this.btnListar.Size = new System.Drawing.Size(75, 23);
+            this.btnListar.TabIndex = 1;
+            this.btnListar.Text = "Listar";
+            this.btnListar.UseVisualStyleBackColor = true;
+            this.btnListar.Click += new System.EventHandler(this.btnListar_Click);
             // 
             // btnCargar
             // 
@@ -159,55 +207,6 @@
             this.Column4.HeaderText = "Deuda";
             this.Column4.Name = "Column4";
             // 
-            // btnListar
-            // 
-            this.btnListar.Location = new System.Drawing.Point(256, 126);
-            this.btnListar.Name = "btnListar";
-            this.btnListar.Size = new System.Drawing.Size(75, 23);
-            this.btnListar.TabIndex = 1;
-            this.btnListar.Text = "Listar";
-            this.btnListar.UseVisualStyleBackColor = true;
-            this.btnListar.Click += new System.EventHandler(this.btnListar_Click);
-            // 
-            // mskCodigo
-            // 
-            this.mskCodigo.Location = new System.Drawing.Point(65, 21);
-            this.mskCodigo.Mask = "99999";
-            this.mskCodigo.Name = "mskCodigo";
-            this.mskCodigo.Size = new System.Drawing.Size(100, 20);
-            this.mskCodigo.TabIndex = 9;
-            this.mskCodigo.ValidatingType = typeof(int);
-            this.mskCodigo.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.mskCodigo_KeyPress);
-            // 
-            // mskUsuario
-            // 
-            this.mskUsuario.Location = new System.Drawing.Point(282, 17);
-            this.mskUsuario.Name = "mskUsuario";
-            this.mskUsuario.Size = new System.Drawing.Size(130, 20);
-            this.mskUsuario.TabIndex = 10;
-//            this.mskUsuario.MaskInputRejected += new System.Windows.Forms.MaskInputRejectedEventHandler(this.mskUsuario_MaskInputRejected);
-            this.mskUsuario.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.mskUsuario_KeyPress);
-            // 
-            // mskDeuda
-            // 
-            this.mskDeuda.Location = new System.Drawing.Point(64, 74);
-            this.mskDeuda.Mask = "99999";
-            this.mskDeuda.Name = "mskDeuda";
-            this.mskDeuda.Size = new System.Drawing.Size(100, 20);
-            this.mskDeuda.TabIndex = 11;
-            this.mskDeuda.ValidatingType = typeof(int);
-            this.mskDeuda.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.mskDeuda_KeyPress);
-            // 
-            // mskLimite
-            // 
-            this.mskLimite.Location = new System.Drawing.Point(284, 74);
-            this.mskLimite.Mask = "99999";
-            this.mskLimite.Name = "mskLimite";
-            this.mskLimite.Size = new System.Drawing.Size(128, 20);
-            this.mskLimite.TabIndex = 12;
-            this.mskLimite.ValidatingType = typeof(int);
-            this.mskLimite.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.mskLimite_KeyPress);
-            // 
             // frmRegistroCLientes
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -218,6 +217,7 @@
             this.Name = "frmRegistroCLientes";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Registro Clientes";
+            this.Load += new System.EventHandler(this.frmRegistroCLientes_Load);
             this.gbCargaDatos.ResumeLayout(false);
             this.gbCargaDatos.PerformLayout();
             this.gbConsultaDatos.ResumeLayout(false);
