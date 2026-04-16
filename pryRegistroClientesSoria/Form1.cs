@@ -21,20 +21,20 @@ namespace pryRegistroClientesSoria
 
         private void btnCargar_Click(object sender, EventArgs e)
         {
-            if (vector.IND < vector.vecClientes.Length)
+            if (vector.IND < vector.Clientes.Length)
             {
                 Int32 i = 0;
-                while (vector.vecClientes[i].CampoCodigo != Convert.ToInt32(mskCodigo.Text) && i < vector.IND)
+                while (vector.Clientes[i].CampoCodigo != Convert.ToInt32(mskCodigo.Text) && i < vector.IND)
                 {
                     i++;
                 }
                 if (i == vector.IND)
 
                 {
-                    vector.vecClientes[vector.IND].CampoCodigo = Convert.ToInt32(mskCodigo.Text);
-                    vector.vecClientes[vector.IND].CampoUsuario = mskUsuario.Text;
-                    vector.vecClientes[vector.IND].CampoDeuda = Convert.ToDecimal(mskDeuda.Text);
-                    vector.vecClientes[vector.IND].CampoLimite = Convert.ToDecimal(mskLimite.Text);
+                    vector.Clientes[vector.IND].CampoCodigo = Convert.ToInt32(mskCodigo.Text);
+                    vector.Clientes[vector.IND].CampoUsuario = mskUsuario.Text;
+                    vector.Clientes[vector.IND].CampoDeuda = Convert.ToDecimal(mskDeuda.Text);
+                    vector.Clientes[vector.IND].CampoLimite = Convert.ToDecimal(mskLimite.Text);
                     vector.IND++;
                     MessageBox.Show("Los datos se cargaron correctamente", "Datos Cargados",
                         MessageBoxButtons.OK);
@@ -65,12 +65,12 @@ namespace pryRegistroClientesSoria
             dgvRegistro.Rows.Clear();
             for (Int32 i = 0; i < vector.IND; i++)
             {
-                dgvRegistro.Rows.Add(vector.vecClientes[i].CampoCodigo,
-                    vector.vecClientes[i].CampoUsuario,
-                    vector.vecClientes[i].CampoDeuda,
-                   vector.vecClientes[i].CampoLimite);
+                dgvRegistro.Rows.Add(vector.Clientes[i].CampoCodigo,
+                    vector.Clientes[i].CampoUsuario,
+                    vector.Clientes[i].CampoDeuda,
+                   vector.Clientes[i].CampoLimite);
 
-                total = total + vector.vecClientes[i].CampoDeuda;
+                total = total + vector.Clientes[i].CampoDeuda;
             }
         }
     
@@ -179,5 +179,12 @@ namespace pryRegistroClientesSoria
         {
 
         }
+
+        private void gbCargaDatos_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+      
     }
 }

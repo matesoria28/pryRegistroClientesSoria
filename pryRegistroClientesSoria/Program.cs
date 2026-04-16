@@ -16,7 +16,7 @@ namespace pryRegistroClientesSoria
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmManejoClientes());
+            Application.Run(new frmPrincipal());
         }
     }
 }

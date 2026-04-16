@@ -29,24 +29,24 @@
         private void InitializeComponent()
         {
             this.gbConsultaDatos = new System.Windows.Forms.GroupBox();
-            this.lblCampo = new System.Windows.Forms.Label();
-            this.lblModo = new System.Windows.Forms.Label();
-            this.cmbCampo = new System.Windows.Forms.ComboBox();
-            this.cmbModo = new System.Windows.Forms.ComboBox();
-            this.dgvDatos = new System.Windows.Forms.DataGridView();
             this.btnListar = new System.Windows.Forms.Button();
+            this.dgvClientes = new System.Windows.Forms.DataGridView();
             this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cmbModo = new System.Windows.Forms.ComboBox();
+            this.cmbCampo = new System.Windows.Forms.ComboBox();
+            this.lblModo = new System.Windows.Forms.Label();
+            this.lblCampo = new System.Windows.Forms.Label();
             this.gbConsultaDatos.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvClientes)).BeginInit();
             this.SuspendLayout();
             // 
             // gbConsultaDatos
             // 
             this.gbConsultaDatos.Controls.Add(this.btnListar);
-            this.gbConsultaDatos.Controls.Add(this.dgvDatos);
+            this.gbConsultaDatos.Controls.Add(this.dgvClientes);
             this.gbConsultaDatos.Controls.Add(this.cmbModo);
             this.gbConsultaDatos.Controls.Add(this.cmbCampo);
             this.gbConsultaDatos.Controls.Add(this.lblModo);
@@ -58,61 +58,6 @@
             this.gbConsultaDatos.TabStop = false;
             this.gbConsultaDatos.Text = "Consulta de datos";
             // 
-            // lblCampo
-            // 
-            this.lblCampo.AutoSize = true;
-            this.lblCampo.Location = new System.Drawing.Point(19, 38);
-            this.lblCampo.Name = "lblCampo";
-            this.lblCampo.Size = new System.Drawing.Size(43, 13);
-            this.lblCampo.TabIndex = 0;
-            this.lblCampo.Text = "Campo:";
-            // 
-            // lblModo
-            // 
-            this.lblModo.AutoSize = true;
-            this.lblModo.Location = new System.Drawing.Point(264, 38);
-            this.lblModo.Name = "lblModo";
-            this.lblModo.Size = new System.Drawing.Size(37, 13);
-            this.lblModo.TabIndex = 1;
-            this.lblModo.Text = "Modo:";
-            // 
-            // cmbCampo
-            // 
-            this.cmbCampo.FormattingEnabled = true;
-            this.cmbCampo.Items.AddRange(new object[] {
-            "Codigo",
-            "Nombre",
-            "Limite",
-            "Deuda"});
-            this.cmbCampo.Location = new System.Drawing.Point(68, 30);
-            this.cmbCampo.Name = "cmbCampo";
-            this.cmbCampo.Size = new System.Drawing.Size(121, 21);
-            this.cmbCampo.TabIndex = 2;
-            // 
-            // cmbModo
-            // 
-            this.cmbModo.FormattingEnabled = true;
-            this.cmbModo.Items.AddRange(new object[] {
-            "Ascendente",
-            "Descendente"});
-            this.cmbModo.Location = new System.Drawing.Point(307, 30);
-            this.cmbModo.Name = "cmbModo";
-            this.cmbModo.Size = new System.Drawing.Size(121, 21);
-            this.cmbModo.TabIndex = 3;
-            // 
-            // dgvDatos
-            // 
-            this.dgvDatos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvDatos.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.Column1,
-            this.Column2,
-            this.Column3,
-            this.Column4});
-            this.dgvDatos.Location = new System.Drawing.Point(6, 66);
-            this.dgvDatos.Name = "dgvDatos";
-            this.dgvDatos.Size = new System.Drawing.Size(455, 249);
-            this.dgvDatos.TabIndex = 4;
-            // 
             // btnListar
             // 
             this.btnListar.Location = new System.Drawing.Point(363, 335);
@@ -121,6 +66,20 @@
             this.btnListar.TabIndex = 5;
             this.btnListar.Text = "Listar";
             this.btnListar.UseVisualStyleBackColor = true;
+            this.btnListar.Click += new System.EventHandler(this.btnListar_Click);
+            // 
+            // dgvClientes
+            // 
+            this.dgvClientes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvClientes.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.Column1,
+            this.Column2,
+            this.Column3,
+            this.Column4});
+            this.dgvClientes.Location = new System.Drawing.Point(6, 66);
+            this.dgvClientes.Name = "dgvClientes";
+            this.dgvClientes.Size = new System.Drawing.Size(455, 249);
+            this.dgvClientes.TabIndex = 4;
             // 
             // Column1
             // 
@@ -142,6 +101,48 @@
             this.Column4.HeaderText = "Deuda";
             this.Column4.Name = "Column4";
             // 
+            // cmbModo
+            // 
+            this.cmbModo.FormattingEnabled = true;
+            this.cmbModo.Items.AddRange(new object[] {
+            "Ascendente",
+            "Descendente"});
+            this.cmbModo.Location = new System.Drawing.Point(307, 30);
+            this.cmbModo.Name = "cmbModo";
+            this.cmbModo.Size = new System.Drawing.Size(121, 21);
+            this.cmbModo.TabIndex = 3;
+            // 
+            // cmbCampo
+            // 
+            this.cmbCampo.FormattingEnabled = true;
+            this.cmbCampo.Items.AddRange(new object[] {
+            "Codigo",
+            "Nombre",
+            "Limite",
+            "Deuda"});
+            this.cmbCampo.Location = new System.Drawing.Point(68, 30);
+            this.cmbCampo.Name = "cmbCampo";
+            this.cmbCampo.Size = new System.Drawing.Size(121, 21);
+            this.cmbCampo.TabIndex = 2;
+            // 
+            // lblModo
+            // 
+            this.lblModo.AutoSize = true;
+            this.lblModo.Location = new System.Drawing.Point(264, 38);
+            this.lblModo.Name = "lblModo";
+            this.lblModo.Size = new System.Drawing.Size(37, 13);
+            this.lblModo.TabIndex = 1;
+            this.lblModo.Text = "Modo:";
+            // 
+            // lblCampo
+            // 
+            this.lblCampo.AutoSize = true;
+            this.lblCampo.Location = new System.Drawing.Point(19, 38);
+            this.lblCampo.Name = "lblCampo";
+            this.lblCampo.Size = new System.Drawing.Size(43, 13);
+            this.lblCampo.TabIndex = 0;
+            this.lblCampo.Text = "Campo:";
+            // 
             // frmListadoOrdenado
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -151,9 +152,10 @@
             this.Name = "frmListadoOrdenado";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Listado ordenado por";
+            this.Load += new System.EventHandler(this.frmListadoOrdenado_Load);
             this.gbConsultaDatos.ResumeLayout(false);
             this.gbConsultaDatos.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvDatos)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvClientes)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -164,7 +166,7 @@
         private System.Windows.Forms.ComboBox cmbCampo;
         private System.Windows.Forms.Label lblModo;
         private System.Windows.Forms.Label lblCampo;
-        private System.Windows.Forms.DataGridView dgvDatos;
+        private System.Windows.Forms.DataGridView dgvClientes;
         private System.Windows.Forms.ComboBox cmbModo;
         private System.Windows.Forms.Button btnListar;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column1;

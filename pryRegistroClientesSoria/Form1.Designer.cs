@@ -68,6 +68,7 @@
             this.gbCargaDatos.TabIndex = 0;
             this.gbCargaDatos.TabStop = false;
             this.gbCargaDatos.Text = "Carga de Datos";
+            this.gbCargaDatos.Enter += new System.EventHandler(this.gbCargaDatos_Enter);
             // 
             // mskLimite
             // 

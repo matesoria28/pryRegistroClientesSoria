@@ -10,25 +10,23 @@ using System.Windows.Forms;
 
 namespace pryRegistroClientesSoria
 {
-    public partial class frmManejoClientes : Form
+    public partial class frmPrincipal : Form
     {
-        public frmManejoClientes()
+        public frmPrincipal()
         {
             InitializeComponent();
         }
 
         private void agregarNuevosClientesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Form formulario = new frmRegistroCLientes();
-            formulario.MdiParent=this;
-            formulario.Show();
+            Form frmClientes = new frmRegistroCLientes();
+            frmClientes.ShowDialog();
         }
 
-        private void listadoDeClientesToolStripMenuItem_Click(object sender, EventArgs e)
+        private void listadoDeClientesOrdenadosPorToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Form formulario = new frmListadoOrdenado();
-            formulario.MdiParent = this;
-            formulario.Show();
+            Form frmListadoOrdenadoPor = new frmListadoOrdenado();
+            frmListadoOrdenadoPor.ShowDialog();
         }
     }
 }
